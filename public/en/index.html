@@ -44,6 +44,10 @@ header.hero { background: var(--ink); color: var(--paper); padding: 56px 0 48px;
 .hero h1 { margin: 0 0 8px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .hero p { margin: 0; font-size: 18px; color: #d9d9d9; }
 .hero p strong { color: #ffffff; font-weight: 600; }
+.hero .join { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
+.hero .join a.btn { background: #ff702d; color: #000000; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none; }
+.hero .join span { font-size: 14px; }
+.hero .join span a { color: #ffffff; }
 section { padding: 48px 0 8px; }
 h2 { margin: 0 0 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .lead { margin: 0 0 20px; color: var(--ink-2); }
@@ -96,6 +100,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
     <div>
       <h1>Agentic AI Korea</h1>
       <p>A community in Korea that learns open source for AI agents together, in Korean, and contributes to the projects.<br>Building on projects hosted by the <strong>Agentic AI Foundation</strong> (AAIF), we cover topics from agent runtimes to inference infrastructure.</p>
+      <div class="join"><a class="btn" href="https://open.kakao.com/o/pUU8weZi">Join our KakaoTalk open chat (Korean)</a><span>Please follow our <a href="https://github.com/agenticaikorea/community/blob/main/code-of-conduct.md">code of conduct</a>.</span></div>
     </div>
   </div>
 </header>
