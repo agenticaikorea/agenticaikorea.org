@@ -44,10 +44,16 @@ header.hero { background: var(--ink); color: var(--paper); padding: 56px 0 48px;
 .hero h1 { margin: 0 0 8px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .hero p { margin: 0; font-size: 18px; color: #d9d9d9; }
 .hero p strong { color: #ffffff; font-weight: 600; }
-.hero .join { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
-.hero .join a.btn { background: #ff702d; color: #000000; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none; }
-.hero .join span { font-size: 14px; }
-.hero .join span a { color: #ffffff; }
+.hero .join { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.channel { display: flex; align-items: center; gap: 12px; min-width: 240px; padding: 12px 18px; border-radius: 12px; text-decoration: none; }
+.channel svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.channel b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.channel small { display: block; font-size: 13px; line-height: 1.45; }
+.channel.kakao { background: #fee500; color: #191919; }
+.channel.soon { border: 1px solid #4d4d4d; color: #bdbdbd; }
+.hero .join-note { margin-top: 10px; font-size: 14px; color: #d9d9d9; }
+.hero .join-note a { color: #ffffff; }
+@media (max-width: 640px) { .channel { width: 100%; box-sizing: border-box; } .hero .join { align-self: stretch; } }
 section { padding: 48px 0 8px; }
 h2 { margin: 0 0 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .lead { margin: 0 0 20px; color: var(--ink-2); }
@@ -100,7 +106,11 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
     <div>
       <h1>Agentic AI Korea</h1>
       <p>AI 에이전트 오픈소스를 한국어로 함께 공부하고 기여하는 커뮤니티입니다.<br><strong>에이전틱 AI 재단</strong>(AAIF, Agentic AI Foundation)의 프로젝트를 기반으로<br>실행 환경부터 추론 인프라까지 다룹니다.</p>
-      <div class="join"><a class="btn" href="https://open.kakao.com/o/pUU8weZi">카카오톡 오픈채팅 참여하기</a><span>참여하시면 <a href="https://github.com/agenticaikorea/community/blob/main/code-of-conduct.md">행동 강령</a>을 지켜 주세요.</span></div>
+      <div class="join">
+        <a class="channel kakao" href="https://open.kakao.com/o/pUU8weZi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"/></svg><span><b>카카오톡 오픈채팅</b><small>가볍게 나누는 자유 대화</small></span></a>
+        <div class="channel soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.368 1.01a.75.75 0 0 1 .623.859L6.57 4.5h3.98l.46-2.868a.75.75 0 0 1 1.48.237L12.07 4.5h2.18a.75.75 0 0 1 0 1.5h-2.42l-.64 4h2.06a.75.75 0 0 1 0 1.5h-2.3l-.459 2.869a.75.75 0 0 1-1.481-.237l.42-2.632H5.45l-.459 2.869a.75.75 0 0 1-1.481-.237L3.93 11.5H1.75a.75.75 0 0 1 0-1.5h2.42l.64-4H2.75a.75.75 0 0 1 0-1.5h2.3l.459-2.869a.75.75 0 0 1 .859-.623ZM9.67 10l.64-4H6.33l-.64 4Z"/></svg><span><b>Discord</b><small>주제별 스터디와 워킹 그룹 (준비 중)</small></span></div>
+      </div>
+      <div class="join-note">참여하시면 <a href="https://github.com/agenticaikorea/community/blob/main/code-of-conduct.md">행동 강령</a>을 지켜 주세요.</div>
     </div>
   </div>
 </header>
