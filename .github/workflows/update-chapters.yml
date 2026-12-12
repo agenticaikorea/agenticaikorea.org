@@ -1,0 +1,27 @@
+# AAIF 서울, 부산 챕터의 공개 캘린더와 블로그를 하루에 1번 읽어 첫 화면의 목록을 갱신한다.
+# 바뀐 것이 있을 때만 main에 커밋하고, 커밋되면 Workers Builds가 배포한다.
+name: update-chapters
+on:
+  schedule:
+    - cron: "17 7 * * *" # 16:17 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-chapters
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: python3 scripts/update_chapters.py
+      - name: Commit when the list changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "챕터 행사 목록을 갱신한다" public/index.html public/en/index.html
+          git push

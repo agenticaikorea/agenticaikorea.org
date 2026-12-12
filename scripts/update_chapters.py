@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""AAIF 챕터의 공개 캘린더와 블로그를 읽어 첫 화면의 챕터 행사 목록을 갱신한다.
+
+읽는 곳: 챕터 사이트의 events.ics와 blog/rss.xml, 챕터의 Luma 캘린더.
+쓰는 곳: public/index.html과 public/en/index.html의 chapters:start, chapters:end 사이.
+하나라도 읽지 못하면 아무것도 바꾸지 않고 실패로 끝낸다. 표준 라이브러리만 사용한다.
+"""
+import html
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+
+CHAPTERS = [
+    {"slug": "seoul", "ko": "서울", "en": "Seoul", "luma": "cal-f9ucCBzVCUbMOWW", "luma_page": "https://luma.com/aaif-seoul"},
+    {"slug": "busan", "ko": "부산", "en": "Busan", "luma": None, "luma_page": None},
+]
+SITE = "https://aaif-community.github.io/{slug}/"
+LUMA = "https://api.lu.ma/ics/get?entity=calendar&id={id}"
+SINCE = date(2025, 12, 9)  # 에이전틱 AI 재단 출범일. 그 전의 행사는 넣지 않는다.
+HOSTS = {"luma.com", "aaif-community.github.io"}
+KST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parent.parent / "public"
+PAGES = {"ko": ROOT / "index.html", "en": ROOT / "en" / "index.html"}
+START, END = "<!-- chapters:start -->", "<!-- chapters:end -->"
+
+TEXT = {
+    "ko": {"date": "날짜", "chapter": "챕터", "event": "행사", "upcoming": "예정", "posts": "챕터 블로그",
+           "none": "행사 일정이 정해지면 이 목록에 추가됩니다.", "site": "{name} 챕터 사이트", "luma": "{name} 챕터 Luma"},
+    "en": {"date": "Date", "chapter": "Chapter", "event": "Event", "upcoming": "Upcoming", "posts": "Chapter blogs",
+           "none": "Events are added to this list once they are scheduled.", "site": "{name} chapter site", "luma": "{name} chapter on Luma"},
+}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "agenticaikorea.org chapter list"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return res.read().decode("utf-8")
+
+
+def safe(url):
+    """허용한 사이트의 https 주소만 링크로 사용한다."""
+    parts = urlsplit(url)
+    return url if parts.scheme == "https" and parts.hostname in HOSTS else None
+
+
+def unescape(value):
+    return re.sub(r"\\(.)", lambda m: "\n" if m[1] in "nN" else m[1], value)
+
+
+def parse_ics(text, source):
+    if not text.startswith("BEGIN:VCALENDAR") or "END:VCALENDAR" not in text:
+        raise ValueError(f"{source}: 캘린더 형식이 아니다")
+    text = re.sub(r"\r?\n[ \t]", "", text)
+    events = []
+    for block in text.split("BEGIN:VEVENT")[1:]:
+        field = {}
+        for line in block.split("END:VEVENT")[0].splitlines():
+            key, sep, value = line.partition(":")
+            if sep:
+                field.setdefault(key.split(";")[0], value.strip())
+        start = field["DTSTART"]
+        if start.endswith("Z"):
+            day = datetime.strptime(start, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc).astimezone(KST).date()
+        else:
+            day = datetime.strptime(start[:8], "%Y%m%d").date()
+        luma = re.search(r"https://luma\.com/[A-Za-z0-9_-]+", unescape(field.get("DESCRIPTION", "")))
+        events.append({
+            "day": day,
+            "title": re.sub(r" · AAIF [^·]+$", "", unescape(field["SUMMARY"])).strip(),
+            "page": safe(field.get("URL", "")),
+            "luma": luma[0] if luma else None,
+        })
+    return events
+
+
+def chapter_events(ch):
+    """챕터 사이트와 Luma에 모두 있는 행사는 Luma 주소로 합치고 챕터 사이트 쪽을 남긴다."""
+    url = SITE.format(slug=ch["slug"]) + "events.ics"
+    events = parse_ics(fetch(url), url)
+    if ch["luma"]:
+        url = LUMA.format(id=ch["luma"])
+        known = {e["luma"] for e in events if e["luma"]}
+        events += [e for e in parse_ics(fetch(url), url) if e["luma"] not in known]
+    return [{**e, "ch": ch, "url": e["page"] or e["luma"]} for e in events if e["day"] >= SINCE and (e["page"] or e["luma"])]
+
+
+def chapter_posts(ch):
+    channel = ET.fromstring(fetch(SITE.format(slug=ch["slug"]) + "blog/rss.xml")).find("channel")
+    if channel is None:
+        raise ValueError(f"{ch['slug']}: RSS 형식이 아니다")
+    posts = []
+    for item in channel.findall("item"):
+        url = safe(item.findtext("link", ""))
+        if url:
+            posts.append({"day": parsedate_to_datetime(item.findtext("pubDate")).date(), "title": item.findtext("title", ""), "url": url, "ch": ch})
+    return posts
+
+
+def row(item, lang, today):
+    t = TEXT[lang]
+    tag = f' <span class="tag">{t["upcoming"]}</span>' if item["day"] >= today else ""
+    return (f'          <tr><td>{item["day"].isoformat()}{tag}</td><td>{item["ch"][lang]}</td>'
+            f'<td><a href="{html.escape(item["url"])}">{html.escape(item["title"])}</a></td></tr>')
+
+
+def table(items, lang, label, today):
+    t = TEXT[lang]
+    return "\n".join([
+        '      <table class="chapters">',
+        f'        <thead><tr><th>{t["date"]}</th><th>{t["chapter"]}</th><th>{label}</th></tr></thead>',
+        "        <tbody>", *(row(i, lang, today) for i in items), "        </tbody>", "      </table>"])
+
+
+def render(lang, events, posts, today):
+    t = TEXT[lang]
+    parts = [table(events, lang, t["event"], today) if events else f'      <p class="lead">{t["none"]}</p>']
+    if posts:
+        parts.append(table(posts, lang, t["posts"], date.max))
+    links = []
+    for ch in CHAPTERS:
+        links.append(f'<a href="{SITE.format(slug=ch["slug"])}">{t["site"].format(name=ch[lang])}</a>')
+        if ch["luma_page"]:
+            links.append(f'<a href="{ch["luma_page"]}">{t["luma"].format(name=ch[lang])}</a>')
+    parts.append(f'      <p class="chapter-links">{" ".join(links)}</p>')
+    return "\n".join(parts)
+
+
+def main():
+    today = datetime.now(KST).date()
+    newest = lambda i: i["day"]
+    events = sorted((e for ch in CHAPTERS for e in chapter_events(ch)), key=newest, reverse=True)
+    posts = sorted((p for ch in CHAPTERS for p in chapter_posts(ch)), key=newest, reverse=True)
+    out = {}
+    for lang, path in PAGES.items():
+        page = path.read_text(encoding="utf-8")
+        if page.count(START) != 1 or page.count(END) != 1:
+            raise ValueError(f"{path}: 목록 위치 표시가 1개씩 있어야 한다")
+        head, rest = page.split(START)
+        out[path] = head + START + "\n" + render(lang, events, posts, today) + "\n      " + END + rest.split(END)[1]
+    for path, page in out.items():
+        path.write_text(page, encoding="utf-8")
+    print(f"행사 {len(events)}건, 글 {len(posts)}건")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -77,6 +77,10 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .mcpa p { margin: 0 0 8px; color: var(--ink-2); }
 .mcpa ul { margin: 0 0 12px; padding-left: 20px; color: var(--ink-2); }
 .mcpa a.more { font-weight: 600; }
+.chapters + .chapters, .chapters + .chapter-links { margin-top: 20px; }
+.chapters td:first-child { font-weight: 500; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 12px; font-weight: 600; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; }
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -136,6 +140,23 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
           <tr><td><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a></td><td>A general purpose sandbox platform for AI applications</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Events from the AAIF Seoul and Busan chapters</h2>
+      <p class="lead">Events held by the Seoul and Busan chapters of the Agentic AI Foundation.<br>
+      Each event links to its registration page or to the chapter site.</p>
+      <!-- chapters:start -->
+      <table class="chapters">
+        <thead><tr><th>Date</th><th>Chapter</th><th>Event</th></tr></thead>
+        <tbody>
+          <tr><td>2026-09-09</td><td>Seoul</td><td><a href="https://luma.com/sa692amj">AAIF Seoul Chapter Event</a></td></tr>
+        </tbody>
+      </table>
+      <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">Seoul chapter site</a> <a href="https://luma.com/aaif-seoul">Seoul chapter on Luma</a> <a href="https://aaif-community.github.io/busan/">Busan chapter site</a></p>
+      <!-- chapters:end -->
     </div>
   </section>
 
