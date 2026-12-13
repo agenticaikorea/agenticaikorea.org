@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""AAIF 챕터의 공개 캘린더와 블로그를 읽어 첫 화면의 챕터 행사 목록을 갱신한다.
+"""AAIF 모임(chapter)의 공개 캘린더와 블로그를 읽어 첫 화면의 모임 행사 목록을 갱신한다.
 
-읽는 곳: 챕터 사이트의 events.ics와 blog/rss.xml, 챕터의 Luma 캘린더.
+읽는 곳: 모임 사이트의 events.ics와 blog/rss.xml, 모임의 Luma 캘린더.
 쓰는 곳: public/index.html과 public/en/index.html의 chapters:start, chapters:end 사이.
 하나라도 읽지 못하면 아무것도 바꾸지 않고 실패로 끝낸다. 표준 라이브러리만 사용한다.
 """
@@ -29,8 +29,8 @@ PAGES = {"ko": ROOT / "index.html", "en": ROOT / "en" / "index.html"}
 START, END = "<!-- chapters:start -->", "<!-- chapters:end -->"
 
 TEXT = {
-    "ko": {"date": "날짜", "chapter": "챕터", "event": "행사", "upcoming": "예정", "posts": "챕터 블로그",
-           "none": "행사 일정이 정해지면 이 목록에 추가됩니다.", "site": "{name} 챕터 사이트", "luma": "{name} 챕터 Luma"},
+    "ko": {"date": "날짜", "chapter": "모임", "event": "행사", "upcoming": "예정", "posts": "모임 블로그",
+           "none": "행사 일정이 정해지면 이 목록에 추가됩니다.", "site": "{name} 모임 사이트", "luma": "{name} 모임 Luma"},
     "en": {"date": "Date", "chapter": "Chapter", "event": "Event", "upcoming": "Upcoming", "posts": "Chapter blogs",
            "none": "Events are added to this list once they are scheduled.", "site": "{name} chapter site", "luma": "{name} chapter on Luma"},
 }
@@ -79,7 +79,7 @@ def parse_ics(text, source):
 
 
 def chapter_events(ch):
-    """챕터 사이트와 Luma에 모두 있는 행사는 Luma 주소로 합치고 챕터 사이트 쪽을 남긴다."""
+    """모임 사이트와 Luma에 모두 있는 행사는 Luma 주소로 합치고 모임 사이트 쪽을 남긴다."""
     url = SITE.format(slug=ch["slug"]) + "events.ics"
     events = parse_ics(fetch(url), url)
     if ch["luma"]:
