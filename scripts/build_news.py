@@ -44,6 +44,7 @@ NEWS_CSS = """.topbar { background: var(--ink); color: var(--paper); padding: 14
 .news-list .date { font-size: 14px; color: var(--ink-3); }
 .news-list a.t { display: block; font-size: 19px; font-weight: 600; text-decoration: none; margin: 2px 0 6px; }
 .news-list p { margin: 0; color: var(--ink-2); }
+.lang-note { color: var(--ink-3); font-size: 14px; }
 article { padding: 40px 0 8px; }
 article h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
 article .meta { color: var(--ink-3); font-size: 14px; margin-bottom: 28px; }
@@ -220,15 +221,30 @@ def site_parts():
     style = re.search(r"<style>\n(.*?)</style>", home, re.S)[1]
     fonts = "\n".join(re.findall(r'<link rel="(?:preconnect|stylesheet)"[^>]*>', home))
     footer = re.search(r"<footer>.*?</footer>", home, re.S)[0]
+    footer_en = re.search(r"<footer>.*?</footer>", HOME_EN.read_text(encoding="utf-8"), re.S)[0]
     if NEWS_CSS not in style:
         raise Unsupported("public/index.html의 <style>에 소식 CSS가 없다. build_news.py의 NEWS_CSS를 그대로 넣는다")
-    return style, fonts, footer
+    return style, fonts, footer, footer_en
 
 
-def page(title, description, path, body, style, fonts, footer, kind="website"):
+def page(title, description, path, body, style, fonts, footer, kind="website", lang="ko", other=None):
+    """other: 다른 언어의 같은 페이지 주소. 있으면 hreflang으로 잇고 머리 띠의 언어 링크가 그 주소로 간다."""
     url = SITE + path
+    if lang == "en":
+        bar = ('<a href="/en/">Agentic AI Korea</a><nav><a href="/en/news/">News</a>'
+               f'<a href="{other or "/"}" hreflang="ko" lang="ko">한국어</a></nav>')
+        locale = "en_US"
+    else:
+        bar = ('<a href="/">Agentic AI Korea</a><nav><a href="/news/">소식</a>'
+               f'<a href="{other or "/en/"}" hreflang="en" lang="en">English</a></nav>')
+        locale = "ko_KR"
+    alt = ""
+    if other:
+        ko, en = (path, other) if lang == "ko" else (other, path)
+        alt = (f'<link rel="alternate" hreflang="ko" href="{SITE}{ko}">\n'
+               f'<link rel="alternate" hreflang="en" href="{SITE}{en}">\n')
     return f"""<!doctype html>
-<html lang="ko">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -236,21 +252,21 @@ def page(title, description, path, body, style, fonts, footer, kind="website"):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{url}">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+{alt}<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="{kind}">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{SITE}/assets/og-image.png">
-<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="{locale}">
 <meta name="twitter:card" content="summary_large_image">
 {fonts}
 <style>
 {style}</style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><a href="/">Agentic AI Korea</a><nav><a href="/news/">소식</a><a href="/en/" hreflang="en" lang="en">English</a></nav></div></div>
+<div class="topbar"><div class="wrap">{bar}</div></div>
 {body}
 {footer}
 </body>
@@ -260,7 +276,7 @@ def page(title, description, path, body, style, fonts, footer, kind="website"):
 
 def build():
     posts = sorted((read_post(p) for p in NEWS.glob("*.md")), key=lambda p: (p["date"], p["name"]), reverse=True)
-    style, fonts, footer = site_parts()
+    style, fonts, footer, footer_en = site_parts()
     files = {}
     for p in posts:
         body = (f'<main><div class="wrap"><article>\n<h1>{esc(p["title"])}</h1>\n'
@@ -273,7 +289,16 @@ def build():
         f'<p>{esc(p["summary"])}</p></li>' for p in posts)
     listing = (f'<main><section><div class="wrap">\n<h2>소식</h2>\n<p class="lead">{LEAD}</p>\n'
                f'<ul class="news-list">\n{items}\n</ul>\n</div></section></main>')
-    files[PUBLIC / "news" / "index.html"] = page("소식 | Agentic AI Korea", LEAD, "/news/", listing, style, fonts, footer)
+    files[PUBLIC / "news" / "index.html"] = page("소식 | Agentic AI Korea", LEAD, "/news/", listing, style, fonts, footer,
+                                                 other="/en/news/")
+    items_en = "\n".join(
+        f'<li><div class="date">{english_date(p["date"])} | by {esc(p["author_en"])}</div>'
+        f'<a class="t" href="{p["url"]}" hreflang="ko">{esc(p["title_en"])}</a>'
+        f'<p>{esc(p["summary_en"])} <span class="lang-note">(Post in Korean)</span></p></li>' for p in posts)
+    listing_en = (f'<main><section><div class="wrap">\n<h2>News</h2>\n<p class="lead">{LEAD_EN}</p>\n'
+                  f'<ul class="news-list">\n{items_en}\n</ul>\n</div></section></main>')
+    files[PUBLIC / "en" / "news" / "index.html"] = page("News | Agentic AI Korea", LEAD_EN, "/en/news/", listing_en, style,
+                                                        fonts, footer_en, lang="en", other="/news/")
     home = HOME.read_text(encoding="utf-8")
     if home.count(START) != 1 or home.count(END) != 1:
         raise Unsupported("public/index.html에 news:start, news:end 표시가 1개씩 있어야 한다")
@@ -299,7 +324,7 @@ def build():
                     f'        <h3><a href="{p["url"]}" hreflang="ko">{esc(p["title_en"])}</a></h3>\n'
                     f'        <p>{esc(p["summary_en"])}</p>\n'
                     f'        <a class="more" href="{p["url"]}" hreflang="ko">Read the post (Korean)</a> &nbsp; '
-                    f'<a href="/news/" hreflang="ko">All news (Korean)</a>\n'
+                    f'<a href="/en/news/">All news</a>\n'
                     f"      </div>")
     else:
         block_en = '      <p class="lead">No news yet.</p>'
