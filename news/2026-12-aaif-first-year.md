@@ -2,6 +2,9 @@
 title: 에이전틱 AI 재단(AAIF)의 첫해와 한국에서 있었던 일
 date: 2026-12-15
 author: 조훈
+author_en: Hoon Jo
+title_en: The Agentic AI Foundation's first year, and what happened in Korea
+summary_en: AAIF turned one on December 9, 2026. The post covers the first-year numbers, five things MCP and skills users should check now, AAIF news from Korea, and how to take part in 2027.
 ---
 
 리눅스 재단 산하 에이전틱 AI 재단(AAIF, Agentic AI Foundation)이 2026년 12월 9일로 발족 1년이 되었습니다. AAIF는 MCP(Model Context Protocol)를 비롯한 AI 에이전트 분야의 오픈소스 프로젝트를 호스팅하는 재단입니다. 저는 AAIF **앰버서더**(Ambassador)로 활동하고 있는데, AAIF 소식은 대부분 영어로 나오고 한국과 관련된 소식은 여러 곳에 흩어져 있어서 한 번에 보기가 쉽지 않습니다. 그래서 한국의 개발자분들께 도움이 되도록 첫해의 숫자, 해외 소식, 한국 소식 그리고 2027년에 참여할 수 있는 방법을 정리해 보았습니다.

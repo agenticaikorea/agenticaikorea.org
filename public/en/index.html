@@ -96,6 +96,7 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .news-list .date { font-size: 14px; color: var(--ink-3); }
 .news-list a.t { display: block; font-size: 19px; font-weight: 600; text-decoration: none; margin: 2px 0 6px; }
 .news-list p { margin: 0; color: var(--ink-2); }
+.lang-note { color: var(--ink-3); font-size: 14px; }
 article { padding: 40px 0 8px; }
 article h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
 article .meta { color: var(--ink-3); font-size: 14px; margin-bottom: 28px; }
@@ -190,8 +191,21 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
 <main>
   <section>
-    <div class="wrap">
-      <h2>Events from the AAIF Seoul and Busan chapters</h2>
+    <div class="wrap duo">
+      <div>
+      <h2>News</h2>
+      <p class="lead">AAIF and agentic AI news for developers in Korea, in Korean.</p>
+      <!-- news:start -->
+      <div class="news-card">
+        <div class="date">December 15, 2026 | by Hoon Jo</div>
+        <h3><a href="/news/2026-12-aaif-first-year/" hreflang="ko">The Agentic AI Foundation&#x27;s first year, and what happened in Korea</a></h3>
+        <p>AAIF turned one on December 9, 2026. The post covers the first-year numbers, five things MCP and skills users should check now, AAIF news from Korea, and how to take part in 2027.</p>
+        <a class="more" href="/news/2026-12-aaif-first-year/" hreflang="ko">Read the post (Korean)</a> &nbsp; <a href="/en/news/">All news</a>
+      </div>
+      <!-- news:end -->
+      </div>
+      <div>
+      <h2>AAIF Seoul and Busan chapter events</h2>
       <p class="lead">Events held by the Seoul and Busan chapters of the Agentic AI Foundation.<br>
       Each event links to its registration page or to the chapter site.</p>
       <!-- chapters:start -->
@@ -203,6 +217,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
       </table>
       <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">Seoul chapter site</a> <a href="https://luma.com/aaif-seoul">Seoul chapter on Luma</a> <a href="https://aaif-community.github.io/busan/">Busan chapter site</a></p>
       <!-- chapters:end -->
+      </div>
     </div>
   </section>
 
