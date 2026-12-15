@@ -81,6 +81,33 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .chapters td:first-child { font-weight: 500; }
 .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 12px; font-weight: 600; }
 .chapter-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; }
+.topbar { background: var(--ink); color: var(--paper); padding: 14px 0; }
+.topbar a { color: var(--paper); text-decoration: none; font-weight: 600; }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; }
+.topbar nav a { font-weight: 500; color: #d9d9d9; margin-left: 16px; }
+.news-card { border: 1px solid var(--line); padding: 20px 24px; }
+.news-card .date { font-size: 14px; color: var(--ink-3); }
+.news-card h3 { margin: 4px 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.news-card h3 a { text-decoration: none; }
+.news-card p { margin: 0 0 8px; color: var(--ink-2); }
+.news-card a.more { font-weight: 600; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.news-list .date { font-size: 14px; color: var(--ink-3); }
+.news-list a.t { display: block; font-size: 19px; font-weight: 600; text-decoration: none; margin: 2px 0 6px; }
+.news-list p { margin: 0; color: var(--ink-2); }
+article { padding: 40px 0 8px; }
+article h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
+article .meta { color: var(--ink-3); font-size: 14px; margin-bottom: 28px; }
+article h2 { margin-top: 40px; font-size: 23px; }
+article p { margin: 0 0 16px; }
+article table { margin: 8px 0 20px; }
+article code { background: var(--paper-2); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+article ul { padding-left: 20px; }
+article .sources { font-size: 14px; color: var(--ink-2); }
+figure.pic { margin: 24px 0 28px; }
+figure.pic img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+figure.pic figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -120,6 +147,21 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 </header>
 
 <main>
+  <section>
+    <div class="wrap">
+      <h2>소식</h2>
+      <p class="lead">AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다.</p>
+      <!-- news:start -->
+      <div class="news-card">
+        <div class="date">2026년 12월 15일 | 글쓴이 조훈</div>
+        <h3><a href="/news/2026-12-aaif-first-year/">에이전틱 AI 재단(AAIF)의 첫해와 한국에서 있었던 일</a></h3>
+        <p>리눅스 재단 산하 에이전틱 AI 재단(AAIF, Agentic AI Foundation)이 2026년 12월 9일로 발족 1년이 되었습니다. AAIF는 MCP(Model Context Protocol)를 비롯한 AI 에이전트 분야의 오픈소스 프로젝트를 호스팅하는 재단입니다.</p>
+        <a class="more" href="/news/2026-12-aaif-first-year/">전체 글 보기</a> &nbsp; <a href="/news/">지난 소식 목록</a>
+      </div>
+      <!-- news:end -->
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>에이전틱 AI 재단(AAIF)의 프로젝트 10개</h2>
