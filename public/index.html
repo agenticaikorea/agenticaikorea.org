@@ -69,8 +69,8 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .coming li { border: 1px solid var(--line); padding: 16px 20px; }
 .coming strong { display: block; font-weight: 600; }
 .coming span { display: block; color: var(--ink-2); margin-top: 4px; }
-.promo-banner { display: block; }
-.promo-banner img { display: block; width: 100%; height: auto; }
+.cert-link { display: block; }
+.cert-link img { display: block; width: 100%; height: auto; }
 .note { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
 .mcpa { border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 16px; }
 .mcpa h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
@@ -81,6 +81,61 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .chapters td:first-child { font-weight: 500; }
 .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 12px; font-weight: 600; }
 .chapter-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; }
+.topbar { background: var(--ink); color: var(--paper); padding: 14px 0; }
+.topbar a { color: var(--paper); text-decoration: none; font-weight: 600; }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; }
+.topbar nav a { font-weight: 500; color: #d9d9d9; margin-left: 16px; }
+.news-card { border: 1px solid var(--line); padding: 20px 24px; }
+.news-card .date { font-size: 14px; color: var(--ink-3); }
+.news-card h3 { margin: 4px 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.news-card h3 a { text-decoration: none; }
+.news-card p { margin: 0 0 8px; color: var(--ink-2); }
+.news-card a.more { font-weight: 600; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.news-list .date { font-size: 14px; color: var(--ink-3); }
+.news-list a.t { display: block; font-size: 19px; font-weight: 600; text-decoration: none; margin: 2px 0 6px; }
+.news-list p { margin: 0; color: var(--ink-2); }
+article { padding: 40px 0 8px; }
+article h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
+article .meta { color: var(--ink-3); font-size: 14px; margin-bottom: 28px; }
+article h2 { margin-top: 40px; font-size: 23px; }
+article p { margin: 0 0 16px; }
+article table { margin: 8px 0 20px; }
+article code { background: var(--paper-2); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+article ul { padding-left: 20px; }
+article .sources { font-size: 14px; color: var(--ink-2); }
+figure.pic { margin: 24px 0 28px; }
+figure.pic img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+figure.pic figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+body.home .wrap { max-width: 1120px; }
+body.home .lead { max-width: 820px; }
+.duo { display: grid; grid-template-columns: 1fr; gap: 0 72px; }
+.duo > div { min-width: 0; }
+.duo > div + div { margin-top: 48px; }
+@media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .duo > div + div { margin-top: 0; } }
+.proj-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+.proj-grid li { border: 1px solid var(--line); padding: 14px 18px; }
+.proj-grid .proj span { font-weight: 600; }
+.proj-grid p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.coming { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+body.home header.hero { padding: 44px 0 28px; }
+body.home .hero .wrap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo text" "logo join"; gap: 16px 36px; align-items: center; }
+body.home .hero-logo { grid-area: logo; width: 168px; height: 168px; margin-left: -19px; }
+body.home .hero-text { grid-area: text; }
+body.home .hero-join { grid-area: join; }
+body.home .hero .join { margin-top: 0; }
+body.home .lang { top: -34px; }
+@media (min-width: 1100px) {
+  body.home .hero .wrap { grid-template-columns: auto 1fr auto; grid-template-areas: "logo text join"; }
+  body.home .hero .join { flex-direction: column; }
+  body.home .channel { min-width: 280px; }
+}
+@media (max-width: 640px) {
+  body.home .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "logo" "text" "join"; gap: 16px; }
+  body.home .hero-logo { width: 112px; height: 112px; margin-left: -13px; }
+}
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -88,6 +143,18 @@ footer .links { text-align: right; }
 footer .links a { display: inline-flex; align-items: center; gap: 6px; vertical-align: top; }
 footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 @media (max-width: 640px) { footer .links { text-align: left; } }
+.mcpa .cert-link { margin-top: 20px; max-width: 520px; }
+.mcpa .cert-text { display: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .mcpa .cert-link { display: none; }
+  .mcpa .cert-text { display: inline-block; margin-top: 12px; }
+}
+@media (min-width: 1100px) {
+  .mcpa.with-cert { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
+  .with-cert h3 { grid-area: title; } .with-cert > p:not(.note) { grid-area: desc; } .with-cert ul { grid-area: list; }
+  .with-cert a.more { grid-area: more; align-self: start; } .with-cert .note { grid-area: note; }
+  .mcpa .cert-link { grid-area: cert; align-self: end; margin-top: 0; max-width: none; }
+}
 .dot { color: var(--orange); }
 .hero .wrap { position: relative; }
 .lang { position: absolute; top: -36px; right: 24px; font-size: 14px; color: #bdbdbd; }
@@ -102,14 +169,16 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 }
 </style>
 </head>
-<body>
+<body class="home">
 <header class="hero">
   <div class="wrap">
     <nav class="lang"><strong>한국어</strong> | <a href="/en/" hreflang="en" lang="en">English</a></nav>
-    <img src="/assets/logo-512.png" alt="Agentic AI Korea 로고" width="144" height="144">
-    <div>
+    <img class="hero-logo" src="/assets/logo-512.png" alt="Agentic AI Korea 로고" width="144" height="144">
+    <div class="hero-text">
       <h1>Agentic AI Korea</h1>
       <p>AI 에이전트 오픈소스를 한국어로 함께 공부하고 기여하는 커뮤니티입니다.<br><strong>에이전틱 AI 재단</strong>(AAIF, Agentic AI Foundation)의 프로젝트를 기반으로<br>실행 환경부터 추론 인프라까지 다룹니다.</p>
+    </div>
+    <div class="hero-join">
       <div class="join">
         <a class="channel kakao" href="https://open.kakao.com/o/pUU8weZi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"/></svg><span><b>카카오톡 오픈채팅</b><small>가볍게 나누는 자유 대화</small></span></a>
         <div class="channel soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.368 1.01a.75.75 0 0 1 .623.859L6.57 4.5h3.98l.46-2.868a.75.75 0 0 1 1.48.237L12.07 4.5h2.18a.75.75 0 0 1 0 1.5h-2.42l-.64 4h2.06a.75.75 0 0 1 0 1.5h-2.3l-.459 2.869a.75.75 0 0 1-1.481-.237l.42-2.632H5.45l-.459 2.869a.75.75 0 0 1-1.481-.237L3.93 11.5H1.75a.75.75 0 0 1 0-1.5h2.42l.64-4H2.75a.75.75 0 0 1 0-1.5h2.3l.459-2.869a.75.75 0 0 1 .859-.623ZM9.67 10l.64-4H6.33l-.64 4Z"/></svg><span><b>Discord</b><small>주제별 스터디와 프로젝트 (준비 중)</small></span></div>
@@ -121,30 +190,20 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
 <main>
   <section>
-    <div class="wrap">
-      <h2>에이전틱 AI 재단(AAIF)의 프로젝트 10개</h2>
-      <p class="lead">에이전틱 AI 재단은 리눅스 재단 산하에서 AI 에이전트를 위한 오픈소스 프로토콜과 프로젝트를 중립적으로 운영합니다.<br>
-      2025년 12월에 출범했고 2026년 11월 기준 10개 프로젝트를 호스팅하고 있습니다.</p>
-      <table>
-        <thead><tr><th>프로젝트</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a></td><td>LLM 애플리케이션을 외부 데이터와 도구에 연결하는 프로토콜</td></tr>
-          <tr><td><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a></td><td>어떤 LLM과도 동작하고 기능을 확장할 수 있는 오픈소스 AI 에이전트</td></tr>
-          <tr><td><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a></td><td>코딩 에이전트에게 프로젝트 작업 방법을 알려 주는 간단한 오픈 포맷</td></tr>
-          <tr><td><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a></td><td>AI 에이전트, 모델, 도구 그리고 API 사이의 연결을 안전하게 처리하는 게이트웨이</td></tr>
-          <tr><td><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a></td><td>AI 에이전트끼리 통신하고 협업하도록 하는 오픈 프로토콜</td></tr>
-          <tr><td><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a></td><td>애플리케이션을 모델과 MCP 도구에 연결하는 Envoy 기반 오픈소스 AI 게이트웨이</td></tr>
-          <tr><td><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a></td><td>에이전트가 재사용할 수 있는 전문 지식(스킬)을 담는 오픈 포맷</td></tr>
-          <tr><td><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a></td><td>모델 제공자가 달라도 같은 방식으로 호출할 수 있는 에이전트용 LLM API 포맷</td></tr>
-          <tr><td><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a></td><td>AI 에이전트를 학습시키는 오픈소스 환경</td></tr>
-          <tr><td><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a></td><td>AI 애플리케이션을 위한 범용 샌드박스 플랫폼</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
+    <div class="wrap duo">
+      <div>
+      <h2>소식</h2>
+      <p class="lead">한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다.</p>
+      <!-- news:start -->
+      <div class="news-card">
+        <div class="date">2026년 12월 15일 | 글쓴이 조훈</div>
+        <h3><a href="/news/2026-12-aaif-first-year/">에이전틱 AI 재단(AAIF)의 첫해와 한국에서 있었던 일</a></h3>
+        <p>리눅스 재단 산하 에이전틱 AI 재단(AAIF, Agentic AI Foundation)이 2026년 12월 9일로 발족 1년이 되었습니다. AAIF는 MCP(Model Context Protocol)를 비롯한 AI 에이전트 분야의 오픈소스 프로젝트를 호스팅하는 재단입니다.</p>
+        <a class="more" href="/news/2026-12-aaif-first-year/">전체 글 보기</a> &nbsp; <a href="/news/">지난 소식 목록</a>
+      </div>
+      <!-- news:end -->
+      </div>
+      <div>
       <h2>AAIF 서울, 부산 모임 행사</h2>
       <p class="lead">에이전틱 AI 재단의 서울 모임과 부산 모임에서 여는 행사입니다.<br>
       행사를 누르시면 신청 페이지나 모임 사이트로 이동합니다.</p>
@@ -157,6 +216,27 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
       </table>
       <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">서울 모임 사이트</a> <a href="https://luma.com/aaif-seoul">서울 모임 Luma</a> <a href="https://aaif-community.github.io/busan/">부산 모임 사이트</a></p>
       <!-- chapters:end -->
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>에이전틱 AI 재단(AAIF)의 프로젝트 10개</h2>
+      <p class="lead">에이전틱 AI 재단은 리눅스 재단 산하에서 AI 에이전트를 위한 오픈소스 프로토콜과 프로젝트를 중립적으로 운영합니다.<br>
+      2025년 12월에 출범했고 2026년 11월 기준 10개 프로젝트를 호스팅하고 있습니다.</p>
+      <ul class="proj-grid">
+        <li><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a><p>LLM 애플리케이션을 외부 데이터와 도구에 연결하는 프로토콜</p></li>
+        <li><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a><p>어떤 LLM과도 동작하고 기능을 확장할 수 있는 오픈소스 AI 에이전트</p></li>
+        <li><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a><p>코딩 에이전트에게 프로젝트 작업 방법을 알려 주는 간단한 오픈 포맷</p></li>
+        <li><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a><p>AI 에이전트, 모델, 도구 그리고 API 사이의 연결을 안전하게 처리하는 게이트웨이</p></li>
+        <li><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a><p>AI 에이전트끼리 통신하고 협업하도록 하는 오픈 프로토콜</p></li>
+        <li><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a><p>애플리케이션을 모델과 MCP 도구에 연결하는 Envoy 기반 오픈소스 AI 게이트웨이</p></li>
+        <li><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a><p>에이전트가 재사용할 수 있는 전문 지식(스킬)을 담는 오픈 포맷</p></li>
+        <li><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a><p>모델 제공자가 달라도 같은 방식으로 호출할 수 있는 에이전트용 LLM API 포맷</p></li>
+        <li><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a><p>AI 에이전트를 학습시키는 오픈소스 환경</p></li>
+        <li><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a><p>AI 애플리케이션을 위한 범용 샌드박스 플랫폼</p></li>
+      </ul>
     </div>
   </section>
 
@@ -174,7 +254,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
   <section>
     <div class="wrap">
-      <div class="mcpa">
+      <div class="mcpa with-cert">
         <h3>MCPA 준비 자료</h3>
         <p>MCPA(Model Context Protocol Associate)는 에이전틱 AI 재단의 첫 자격증입니다.
         이 자격증을 준비하는 분들을 위해 AAIF 앰버서더 조훈이 개인적으로 정리한 연습용 자료입니다.</p>
@@ -186,8 +266,9 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
         </ul>
         <a class="more" href="https://github.com/sysnet4admin/lf-certifications">자료 전체 보기 (github.com/sysnet4admin/lf-certifications)</a>
         <p class="note">이 자료는 실제 시험 문항이 아니고 리눅스 재단과 AAIF의 공식 자료도 아닙니다.</p>
+        <a class="cert-text" href="https://promo.kuberneteslab.dev/ko/">리눅스 재단 자격증 할인 코드 보기 →</a>
+        <a class="cert-link" href="https://promo.kuberneteslab.dev/ko/"><img src="/assets/lf-cert-ko.png" alt="리눅스 재단 자격증 할인 코드: CKA, CKS, MCPA 등 상시 30% 코드 KUBELAB30, 더 큰 할인은 눌러서 확인" width="1600" height="320" loading="lazy"></a>
       </div>
-      <a class="promo-banner" href="https://promo.kuberneteslab.dev/ko/"><img src="https://promo.kuberneteslab.dev/images/readme/banner-ko-light.png" alt="리눅스 재단 자격증 할인 코드: CKA, CKS, MCPA 등 상시 30% 코드 KUBELAB30, 더 큰 할인은 눌러서 확인" width="1600" height="320" loading="lazy"></a>
     </div>
   </section>
 </main>
