@@ -144,10 +144,15 @@ footer .links a { display: inline-flex; align-items: center; gap: 6px; vertical-
 footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 @media (max-width: 640px) { footer .links { text-align: left; } }
 .mcpa .cert-link { margin-top: 20px; max-width: 520px; }
+.mcpa .cert-text { display: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .mcpa .cert-link { display: none; }
+  .mcpa .cert-text { display: inline-block; margin-top: 12px; }
+}
 @media (min-width: 1100px) {
-  .mcpa { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
-  .mcpa h3 { grid-area: title; } .mcpa > p:not(.note) { grid-area: desc; } .mcpa ul { grid-area: list; }
-  .mcpa a.more { grid-area: more; align-self: start; } .mcpa .note { grid-area: note; }
+  .mcpa.with-cert { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
+  .with-cert h3 { grid-area: title; } .with-cert > p:not(.note) { grid-area: desc; } .with-cert ul { grid-area: list; }
+  .with-cert a.more { grid-area: more; align-self: start; } .with-cert .note { grid-area: note; }
   .mcpa .cert-link { grid-area: cert; align-self: end; margin-top: 0; max-width: none; }
 }
 .dot { color: var(--orange); }
@@ -249,7 +254,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
   <section>
     <div class="wrap">
-      <div class="mcpa">
+      <div class="mcpa with-cert">
         <h3>MCPA 준비 자료</h3>
         <p>MCPA(Model Context Protocol Associate)는 에이전틱 AI 재단의 첫 자격증입니다.
         이 자격증을 준비하는 분들을 위해 AAIF 앰버서더 조훈이 개인적으로 정리한 연습용 자료입니다.</p>
@@ -261,6 +266,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
         </ul>
         <a class="more" href="https://github.com/sysnet4admin/lf-certifications">자료 전체 보기 (github.com/sysnet4admin/lf-certifications)</a>
         <p class="note">이 자료는 실제 시험 문항이 아니고 리눅스 재단과 AAIF의 공식 자료도 아닙니다.</p>
+        <a class="cert-text" href="https://promo.kuberneteslab.dev/ko/">리눅스 재단 자격증 할인 코드 보기 →</a>
         <a class="cert-link" href="https://promo.kuberneteslab.dev/ko/"><img src="/assets/lf-cert-ko.png" alt="리눅스 재단 자격증 할인 코드: CKA, CKS, MCPA 등 상시 30% 코드 KUBELAB30, 더 큰 할인은 눌러서 확인" width="1600" height="320" loading="lazy"></a>
       </div>
     </div>

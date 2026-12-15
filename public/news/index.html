@@ -141,10 +141,15 @@ footer .links a { display: inline-flex; align-items: center; gap: 6px; vertical-
 footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 @media (max-width: 640px) { footer .links { text-align: left; } }
 .mcpa .cert-link { margin-top: 20px; max-width: 520px; }
+.mcpa .cert-text { display: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .mcpa .cert-link { display: none; }
+  .mcpa .cert-text { display: inline-block; margin-top: 12px; }
+}
 @media (min-width: 1100px) {
-  .mcpa { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
-  .mcpa h3 { grid-area: title; } .mcpa > p:not(.note) { grid-area: desc; } .mcpa ul { grid-area: list; }
-  .mcpa a.more { grid-area: more; align-self: start; } .mcpa .note { grid-area: note; }
+  .mcpa.with-cert { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
+  .with-cert h3 { grid-area: title; } .with-cert > p:not(.note) { grid-area: desc; } .with-cert ul { grid-area: list; }
+  .with-cert a.more { grid-area: more; align-self: start; } .with-cert .note { grid-area: note; }
   .mcpa .cert-link { grid-area: cert; align-self: end; margin-top: 0; max-width: none; }
 }
 .dot { color: var(--orange); }

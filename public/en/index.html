@@ -81,6 +81,61 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .chapters td:first-child { font-weight: 500; }
 .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 12px; font-weight: 600; }
 .chapter-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; }
+.topbar { background: var(--ink); color: var(--paper); padding: 14px 0; }
+.topbar a { color: var(--paper); text-decoration: none; font-weight: 600; }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; }
+.topbar nav a { font-weight: 500; color: #d9d9d9; margin-left: 16px; }
+.news-card { border: 1px solid var(--line); padding: 20px 24px; }
+.news-card .date { font-size: 14px; color: var(--ink-3); }
+.news-card h3 { margin: 4px 0 8px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.news-card h3 a { text-decoration: none; }
+.news-card p { margin: 0 0 8px; color: var(--ink-2); }
+.news-card a.more { font-weight: 600; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.news-list .date { font-size: 14px; color: var(--ink-3); }
+.news-list a.t { display: block; font-size: 19px; font-weight: 600; text-decoration: none; margin: 2px 0 6px; }
+.news-list p { margin: 0; color: var(--ink-2); }
+article { padding: 40px 0 8px; }
+article h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
+article .meta { color: var(--ink-3); font-size: 14px; margin-bottom: 28px; }
+article h2 { margin-top: 40px; font-size: 23px; }
+article p { margin: 0 0 16px; }
+article table { margin: 8px 0 20px; }
+article code { background: var(--paper-2); padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+article ul { padding-left: 20px; }
+article .sources { font-size: 14px; color: var(--ink-2); }
+figure.pic { margin: 24px 0 28px; }
+figure.pic img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+figure.pic figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+body.home .wrap { max-width: 1120px; }
+body.home .lead { max-width: 820px; }
+.duo { display: grid; grid-template-columns: 1fr; gap: 0 72px; }
+.duo > div { min-width: 0; }
+.duo > div + div { margin-top: 48px; }
+@media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .duo > div + div { margin-top: 0; } }
+.proj-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+.proj-grid li { border: 1px solid var(--line); padding: 14px 18px; }
+.proj-grid .proj span { font-weight: 600; }
+.proj-grid p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.coming { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+body.home header.hero { padding: 44px 0 28px; }
+body.home .hero .wrap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo text" "logo join"; gap: 16px 36px; align-items: center; }
+body.home .hero-logo { grid-area: logo; width: 168px; height: 168px; margin-left: -19px; }
+body.home .hero-text { grid-area: text; }
+body.home .hero-join { grid-area: join; }
+body.home .hero .join { margin-top: 0; }
+body.home .lang { top: -34px; }
+@media (min-width: 1100px) {
+  body.home .hero .wrap { grid-template-columns: auto 1fr auto; grid-template-areas: "logo text join"; }
+  body.home .hero .join { flex-direction: column; }
+  body.home .channel { min-width: 280px; }
+}
+@media (max-width: 640px) {
+  body.home .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "logo" "text" "join"; gap: 16px; }
+  body.home .hero-logo { width: 112px; height: 112px; margin-left: -13px; }
+}
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -88,6 +143,18 @@ footer .links { text-align: right; }
 footer .links a { display: inline-flex; align-items: center; gap: 6px; vertical-align: top; }
 footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 @media (max-width: 640px) { footer .links { text-align: left; } }
+.mcpa .cert-link { margin-top: 20px; max-width: 520px; }
+.mcpa .cert-text { display: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .mcpa .cert-link { display: none; }
+  .mcpa .cert-text { display: inline-block; margin-top: 12px; }
+}
+@media (min-width: 1100px) {
+  .mcpa.with-cert { display: grid; grid-template-columns: 1fr minmax(0, 480px); grid-template-areas: "title title" "desc desc" "list cert" "more cert" "note cert"; column-gap: 32px; }
+  .with-cert h3 { grid-area: title; } .with-cert > p:not(.note) { grid-area: desc; } .with-cert ul { grid-area: list; }
+  .with-cert a.more { grid-area: more; align-self: start; } .with-cert .note { grid-area: note; }
+  .mcpa .cert-link { grid-area: cert; align-self: end; margin-top: 0; max-width: none; }
+}
 .dot { color: var(--orange); }
 .hero .wrap { position: relative; }
 .lang { position: absolute; top: -36px; right: 24px; font-size: 14px; color: #bdbdbd; }
@@ -102,14 +169,16 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 }
 </style>
 </head>
-<body>
+<body class="home">
 <header class="hero">
   <div class="wrap">
     <nav class="lang"><a href="/" hreflang="ko" lang="ko">한국어</a> | <strong>English</strong></nav>
-    <img src="/assets/logo-512.png" alt="Agentic AI Korea logo" width="144" height="144">
-    <div>
+    <img class="hero-logo" src="/assets/logo-512.png" alt="Agentic AI Korea logo" width="144" height="144">
+    <div class="hero-text">
       <h1>Agentic AI Korea</h1>
       <p>A community in Korea that learns open source for AI agents together, in Korean, and contributes to the projects.<br>Building on projects hosted by the <strong>Agentic AI Foundation</strong> (AAIF), we cover topics from agent runtimes to inference infrastructure.</p>
+    </div>
+    <div class="hero-join">
       <div class="join">
         <a class="channel kakao" href="https://open.kakao.com/o/pUU8weZi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"/></svg><span><b>KakaoTalk open chat</b><small>Casual chat, in Korean</small></span></a>
         <div class="channel soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.368 1.01a.75.75 0 0 1 .623.859L6.57 4.5h3.98l.46-2.868a.75.75 0 0 1 1.48.237L12.07 4.5h2.18a.75.75 0 0 1 0 1.5h-2.42l-.64 4h2.06a.75.75 0 0 1 0 1.5h-2.3l-.459 2.869a.75.75 0 0 1-1.481-.237l.42-2.632H5.45l-.459 2.869a.75.75 0 0 1-1.481-.237L3.93 11.5H1.75a.75.75 0 0 1 0-1.5h2.42l.64-4H2.75a.75.75 0 0 1 0-1.5h2.3l.459-2.869a.75.75 0 0 1 .859-.623ZM9.67 10l.64-4H6.33l-.64 4Z"/></svg><span><b>Discord</b><small>Study groups and projects by topic (coming soon)</small></span></div>
@@ -120,29 +189,6 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 </header>
 
 <main>
-  <section>
-    <div class="wrap">
-      <h2>10 projects hosted by the Agentic AI Foundation (AAIF)</h2>
-      <p class="lead">The Agentic AI Foundation is a neutral, open foundation under the Linux Foundation that hosts open protocols and open source projects for agentic AI.<br>
-      It launched in December 2025 and hosts 10 projects as of November 2026.</p>
-      <table>
-        <thead><tr><th>Project</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a></td><td>A protocol for connecting LLM applications to external data sources and tools</td></tr>
-          <tr><td><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a></td><td>An open source, extensible AI agent that works with any LLM</td></tr>
-          <tr><td><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a></td><td>A simple, open format for guiding coding agents</td></tr>
-          <tr><td><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a></td><td>Secure, scalable connections between AI agents, models, tools, and APIs</td></tr>
-          <tr><td><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a></td><td>An open protocol for AI agents to communicate, collaborate, and exchange information and tasks across platforms and frameworks</td></tr>
-          <tr><td><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a></td><td>An open source AI gateway built on Envoy that connects applications to models and MCP tools</td></tr>
-          <tr><td><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a></td><td>An open format for reusable agent expertise</td></tr>
-          <tr><td><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a></td><td>A shared LLM API format for agents across providers</td></tr>
-          <tr><td><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a></td><td>Open environments for training AI agents</td></tr>
-          <tr><td><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a></td><td>A general purpose sandbox platform for AI applications</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section>
     <div class="wrap">
       <h2>Events from the AAIF Seoul and Busan chapters</h2>
@@ -157,6 +203,26 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
       </table>
       <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">Seoul chapter site</a> <a href="https://luma.com/aaif-seoul">Seoul chapter on Luma</a> <a href="https://aaif-community.github.io/busan/">Busan chapter site</a></p>
       <!-- chapters:end -->
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>10 projects hosted by the Agentic AI Foundation (AAIF)</h2>
+      <p class="lead">The Agentic AI Foundation is a neutral, open foundation under the Linux Foundation that hosts open protocols and open source projects for agentic AI.<br>
+      It launched in December 2025 and hosts 10 projects as of November 2026.</p>
+      <ul class="proj-grid">
+        <li><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a><p>A protocol for connecting LLM applications to external data sources and tools</p></li>
+        <li><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a><p>An open source, extensible AI agent that works with any LLM</p></li>
+        <li><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a><p>A simple, open format for guiding coding agents</p></li>
+        <li><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a><p>Secure, scalable connections between AI agents, models, tools, and APIs</p></li>
+        <li><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a><p>An open protocol for AI agents to communicate, collaborate, and exchange information and tasks across platforms and frameworks</p></li>
+        <li><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a><p>An open source AI gateway built on Envoy that connects applications to models and MCP tools</p></li>
+        <li><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a><p>An open format for reusable agent expertise</p></li>
+        <li><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a><p>A shared LLM API format for agents across providers</p></li>
+        <li><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a><p>Open environments for training AI agents</p></li>
+        <li><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a><p>A general purpose sandbox platform for AI applications</p></li>
+      </ul>
     </div>
   </section>
 
