@@ -25,7 +25,7 @@ HOME = PUBLIC / "index.html"
 SITE = "https://agenticaikorea.org"
 START, END = "<!-- news:start -->", "<!-- news:end -->"
 NAME_RE = re.compile(r"^(\d{4})-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$")
-LEAD = "AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다."
+LEAD = "한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다."
 
 NEWS_CSS = """.topbar { background: var(--ink); color: var(--paper); padding: 14px 0; }
 .topbar a { color: var(--paper); text-decoration: none; font-weight: 600; }

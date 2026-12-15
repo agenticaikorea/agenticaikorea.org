@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>소식 | Agentic AI Korea</title>
-<meta name="description" content="AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다.">
+<meta name="description" content="한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다.">
 <link rel="canonical" href="https://agenticaikorea.org/news/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agenticaikorea.org/news/">
 <meta property="og:title" content="소식 | Agentic AI Korea">
-<meta property="og:description" content="AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다.">
+<meta property="og:description" content="한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다.">
 <meta property="og:image" content="https://agenticaikorea.org/assets/og-image.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,8 +66,8 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .coming li { border: 1px solid var(--line); padding: 16px 20px; }
 .coming strong { display: block; font-weight: 600; }
 .coming span { display: block; color: var(--ink-2); margin-top: 4px; }
-.promo-banner { display: block; }
-.promo-banner img { display: block; width: 100%; height: auto; }
+.cert-link { display: block; }
+.cert-link img { display: block; width: 100%; height: auto; }
 .note { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
 .mcpa { border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 16px; }
 .mcpa h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
@@ -117,14 +117,22 @@ body.home .lead { max-width: 820px; }
 .proj-grid .proj span { font-weight: 600; }
 .proj-grid p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
 .coming { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-body.home header.hero { padding: 36px 0 32px; }
-body.home .hero .wrap { justify-content: center; gap: 40px; }
-body.home .hero img { width: 184px; height: 184px; }
-body.home .lang { top: -20px; }
-body.home .promo-banner { max-width: 640px; }
+body.home header.hero { padding: 44px 0 28px; }
+body.home .hero .wrap { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo text" "logo join"; gap: 16px 36px; align-items: center; }
+body.home .hero-logo { grid-area: logo; width: 168px; height: 168px; margin-left: -19px; }
+body.home .hero-text { grid-area: text; }
+body.home .hero-join { grid-area: join; }
+body.home .hero .join { margin-top: 0; }
+body.home .lang { top: -34px; }
+@media (min-width: 1100px) {
+  body.home .hero .wrap { grid-template-columns: auto 1fr auto; grid-template-areas: "logo text join"; }
+  body.home .hero .join { flex-direction: column; }
+  body.home .channel { min-width: 280px; }
+}
+body.home .cert-link { max-width: 640px; }
 @media (max-width: 640px) {
-  body.home .hero .wrap { justify-content: flex-start; gap: 20px; }
-  body.home .hero img { width: 112px; height: 112px; }
+  body.home .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "logo" "text" "join"; gap: 16px; }
+  body.home .hero-logo { width: 112px; height: 112px; margin-left: -13px; }
 }
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
@@ -151,7 +159,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 <div class="topbar"><div class="wrap"><a href="/">Agentic AI Korea</a><nav><a href="/news/">소식</a><a href="/en/" hreflang="en" lang="en">English</a></nav></div></div>
 <main><section><div class="wrap">
 <h2>소식</h2>
-<p class="lead">AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다.</p>
+<p class="lead">한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다.</p>
 <ul class="news-list">
 <li><div class="date">2026년 12월 15일</div><a class="t" href="/news/2026-12-aaif-first-year/">에이전틱 AI 재단(AAIF)의 첫해와 한국에서 있었던 일</a><p>리눅스 재단 산하 에이전틱 AI 재단(AAIF, Agentic AI Foundation)이 2026년 12월 9일로 발족 1년이 되었습니다. AAIF는 MCP(Model Context Protocol)를 비롯한 AI 에이전트 분야의 오픈소스 프로젝트를 호스팅하는 재단입니다.</p></li>
 </ul>
