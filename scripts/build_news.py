@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """news/의 마크다운 글로 소식 페이지를 만든다.
 
-읽는 곳: news/<YYYY-MM>-<이름>.md (머리말에 title, date, author)
+읽는 곳: news/<YYYY-MM>-<이름>.md (머리말에 title, date, author, title_en, summary_en. author_en은 선택)
 쓰는 곳: public/news/<YYYY-MM>-<이름>/index.html, public/news/index.html,
-         public/index.html의 news:start, news:end 사이(첫 화면의 소식 블록)
+         public/index.html과 public/en/index.html의 news:start, news:end 사이(첫 화면의 소식 블록)
 
 글에 쓸 수 있는 마크다운은 제목(##, ###), 문단, 굵게(**), 코드(`), 링크, 그림, 표, 목록(-)이다.
 이 밖의 문법(인용, 코드 블록, 번호 목록, HTML 등)이 나오면 페이지를 만들지 않고 실패로 끝낸다.
@@ -22,10 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news"
 PUBLIC = ROOT / "public"
 HOME = PUBLIC / "index.html"
+HOME_EN = PUBLIC / "en" / "index.html"
 SITE = "https://agenticaikorea.org"
 START, END = "<!-- news:start -->", "<!-- news:end -->"
 NAME_RE = re.compile(r"^(\d{4})-(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$")
 LEAD = "한국 개발자분들께 의미 있는 AAIF와 에이전틱 AI 소식을 정리합니다."
+LEAD_EN = "News on AAIF and agentic AI for developers in Korea, written in Korean."
 
 NEWS_CSS = """.topbar { background: var(--ink); color: var(--paper); padding: 14px 0; }
 .topbar a { color: var(--paper); text-decoration: none; font-weight: 600; }
@@ -186,7 +188,7 @@ def read_post(path):
         if not sep:
             raise Unsupported(f"{path.name}: 머리말 줄은 '이름: 값' 형식이어야 한다: {line}")
         meta[key.strip()] = value.strip()
-    for key in ("title", "date", "author"):
+    for key in ("title", "date", "author", "title_en", "summary_en"):
         if not meta.get(key):
             raise Unsupported(f"{path.name}: 머리말에 {key}가 없다")
     day = date.fromisoformat(meta["date"])
@@ -199,7 +201,13 @@ def read_post(path):
     sentences = re.findall(r".+?(?:다\.|요\.|\.)(?=\s|$)", plain)
     summary = meta.get("summary") or (" ".join(s.strip() for s in sentences[:2]) if sentences else plain)
     return {"name": name, "title": meta["title"], "date": day, "author": meta["author"],
-            "summary": summary, "body": body, "url": f"/news/{name}/"}
+            "summary": summary, "body": body, "url": f"/news/{name}/",
+            "title_en": meta["title_en"], "summary_en": meta["summary_en"],
+            "author_en": meta.get("author_en") or meta["author"]}
+
+
+def english_date(day):
+    return f"{day.strftime('%B')} {day.day}, {day.year}"
 
 
 def korean_date(day):
@@ -281,6 +289,22 @@ def build():
         block = '      <p class="lead">아직 올린 소식이 없습니다.</p>'
     head, rest = home.split(START)
     files[HOME] = head + START + "\n" + block + "\n      " + END + rest.split(END)[1]
+    home_en = HOME_EN.read_text(encoding="utf-8")
+    if home_en.count(START) != 1 or home_en.count(END) != 1:
+        raise Unsupported("public/en/index.html에 news:start, news:end 표시가 1개씩 있어야 한다")
+    if posts:
+        p = posts[0]
+        block_en = (f'      <div class="news-card">\n'
+                    f'        <div class="date">{english_date(p["date"])} | by {esc(p["author_en"])}</div>\n'
+                    f'        <h3><a href="{p["url"]}" hreflang="ko">{esc(p["title_en"])}</a></h3>\n'
+                    f'        <p>{esc(p["summary_en"])}</p>\n'
+                    f'        <a class="more" href="{p["url"]}" hreflang="ko">Read the post (Korean)</a> &nbsp; '
+                    f'<a href="/news/" hreflang="ko">All news (Korean)</a>\n'
+                    f"      </div>")
+    else:
+        block_en = '      <p class="lead">No news yet.</p>'
+    head, rest = home_en.split(START)
+    files[HOME_EN] = head + START + "\n" + block_en + "\n      " + END + rest.split(END)[1]
     stale = [d for d in (PUBLIC / "news").glob("*/") if d.is_dir() and not (NEWS / f"{d.name}.md").exists()]
     return files, stale
 
@@ -304,7 +328,7 @@ def main(argv):
         print(f"썼다: {f.relative_to(ROOT)}")
     for d in stale:
         print(f"원고가 없는 페이지가 남아 있다. 지울지 확인한다: {d.relative_to(ROOT)}", file=sys.stderr)
-    print(f"글 {len(files) - 2}편")
+    print(f"글 {sum(1 for f in files if f.parent.parent == PUBLIC / 'news')}편")
     return 0
 
 
