@@ -108,6 +108,17 @@ article .sources { font-size: 14px; color: var(--ink-2); }
 figure.pic { margin: 24px 0 28px; }
 figure.pic img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
 figure.pic figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+body.home .wrap { max-width: 1120px; }
+body.home .lead { max-width: 820px; }
+.duo { display: grid; grid-template-columns: 1fr; gap: 0 40px; }
+.duo > div { min-width: 0; }
+.duo > div + div { margin-top: 48px; }
+@media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .duo > div + div { margin-top: 0; } }
+.proj-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.proj-grid li { border: 1px solid var(--line); padding: 14px 18px; }
+.proj-grid .proj span { font-weight: 600; }
+.proj-grid p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.coming { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -129,7 +140,7 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 }
 </style>
 </head>
-<body>
+<body class="home">
 <header class="hero">
   <div class="wrap">
     <nav class="lang"><strong>한국어</strong> | <a href="/en/" hreflang="en" lang="en">English</a></nav>
@@ -148,7 +159,8 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
 <main>
   <section>
-    <div class="wrap">
+    <div class="wrap duo">
+      <div>
       <h2>소식</h2>
       <p class="lead">AAIF와 에이전틱 AI 생태계에서 한국 개발자분들께 의미가 있는 소식을 정리합니다.</p>
       <!-- news:start -->
@@ -159,34 +171,8 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
         <a class="more" href="/news/2026-12-aaif-first-year/">전체 글 보기</a> &nbsp; <a href="/news/">지난 소식 목록</a>
       </div>
       <!-- news:end -->
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>에이전틱 AI 재단(AAIF)의 프로젝트 10개</h2>
-      <p class="lead">에이전틱 AI 재단은 리눅스 재단 산하에서 AI 에이전트를 위한 오픈소스 프로토콜과 프로젝트를 중립적으로 운영합니다.<br>
-      2025년 12월에 출범했고 2026년 11월 기준 10개 프로젝트를 호스팅하고 있습니다.</p>
-      <table>
-        <thead><tr><th>프로젝트</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a></td><td>LLM 애플리케이션을 외부 데이터와 도구에 연결하는 프로토콜</td></tr>
-          <tr><td><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a></td><td>어떤 LLM과도 동작하고 기능을 확장할 수 있는 오픈소스 AI 에이전트</td></tr>
-          <tr><td><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a></td><td>코딩 에이전트에게 프로젝트 작업 방법을 알려 주는 간단한 오픈 포맷</td></tr>
-          <tr><td><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a></td><td>AI 에이전트, 모델, 도구 그리고 API 사이의 연결을 안전하게 처리하는 게이트웨이</td></tr>
-          <tr><td><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a></td><td>AI 에이전트끼리 통신하고 협업하도록 하는 오픈 프로토콜</td></tr>
-          <tr><td><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a></td><td>애플리케이션을 모델과 MCP 도구에 연결하는 Envoy 기반 오픈소스 AI 게이트웨이</td></tr>
-          <tr><td><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a></td><td>에이전트가 재사용할 수 있는 전문 지식(스킬)을 담는 오픈 포맷</td></tr>
-          <tr><td><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a></td><td>모델 제공자가 달라도 같은 방식으로 호출할 수 있는 에이전트용 LLM API 포맷</td></tr>
-          <tr><td><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a></td><td>AI 에이전트를 학습시키는 오픈소스 환경</td></tr>
-          <tr><td><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a></td><td>AI 애플리케이션을 위한 범용 샌드박스 플랫폼</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
+      </div>
+      <div>
       <h2>AAIF 서울, 부산 모임 행사</h2>
       <p class="lead">에이전틱 AI 재단의 서울 모임과 부산 모임에서 여는 행사입니다.<br>
       행사를 누르시면 신청 페이지나 모임 사이트로 이동합니다.</p>
@@ -199,6 +185,27 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
       </table>
       <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">서울 모임 사이트</a> <a href="https://luma.com/aaif-seoul">서울 모임 Luma</a> <a href="https://aaif-community.github.io/busan/">부산 모임 사이트</a></p>
       <!-- chapters:end -->
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>에이전틱 AI 재단(AAIF)의 프로젝트 10개</h2>
+      <p class="lead">에이전틱 AI 재단은 리눅스 재단 산하에서 AI 에이전트를 위한 오픈소스 프로토콜과 프로젝트를 중립적으로 운영합니다.<br>
+      2025년 12월에 출범했고 2026년 11월 기준 10개 프로젝트를 호스팅하고 있습니다.</p>
+      <ul class="proj-grid">
+        <li><a class="proj" href="https://modelcontextprotocol.io/docs/getting-started/intro"><img src="/assets/projects/mcp.png" alt="" width="28" height="28" loading="lazy"><span>MCP (Model Context Protocol)</span></a><p>LLM 애플리케이션을 외부 데이터와 도구에 연결하는 프로토콜</p></li>
+        <li><a class="proj" href="https://goose-docs.ai"><img src="/assets/projects/goose.png" alt="" width="28" height="28" loading="lazy"><span>goose</span></a><p>어떤 LLM과도 동작하고 기능을 확장할 수 있는 오픈소스 AI 에이전트</p></li>
+        <li><a class="proj" href="https://agents.md/"><img src="/assets/projects/agents-md.png" alt="" width="28" height="28" loading="lazy"><span>AGENTS.md</span></a><p>코딩 에이전트에게 프로젝트 작업 방법을 알려 주는 간단한 오픈 포맷</p></li>
+        <li><a class="proj" href="https://agentgateway.dev"><img src="/assets/projects/agentgateway.png" alt="" width="28" height="28" loading="lazy"><span>agentgateway</span></a><p>AI 에이전트, 모델, 도구 그리고 API 사이의 연결을 안전하게 처리하는 게이트웨이</p></li>
+        <li><a class="proj" href="https://a2a-protocol.org/"><img src="/assets/projects/a2a.png" alt="" width="28" height="28" loading="lazy"><span>A2A (Agent2Agent)</span></a><p>AI 에이전트끼리 통신하고 협업하도록 하는 오픈 프로토콜</p></li>
+        <li><a class="proj" href="https://theagentrouter.ai/"><img src="/assets/projects/agent-router.png" alt="" width="28" height="28" loading="lazy"><span>Agent Router</span></a><p>애플리케이션을 모델과 MCP 도구에 연결하는 Envoy 기반 오픈소스 AI 게이트웨이</p></li>
+        <li><a class="proj" href="https://agentskills.io"><img src="/assets/projects/agent-skills.png" alt="" width="28" height="28" loading="lazy"><span>Agent Skills</span></a><p>에이전트가 재사용할 수 있는 전문 지식(스킬)을 담는 오픈 포맷</p></li>
+        <li><a class="proj" href="https://www.openresponses.org/"><img src="/assets/projects/open-responses.png" alt="" width="28" height="28" loading="lazy"><span>Open Responses</span></a><p>모델 제공자가 달라도 같은 방식으로 호출할 수 있는 에이전트용 LLM API 포맷</p></li>
+        <li><a class="proj" href="https://huggingface.co/docs/openenv/index"><img src="/assets/projects/openenv.png" alt="" width="28" height="28" loading="lazy"><span>OpenEnv</span></a><p>AI 에이전트를 학습시키는 오픈소스 환경</p></li>
+        <li><a class="proj" href="https://open-sandbox.ai/"><img src="/assets/projects/opensandbox.png" alt="" width="28" height="28" loading="lazy"><span>OpenSandbox</span></a><p>AI 애플리케이션을 위한 범용 샌드박스 플랫폼</p></li>
+      </ul>
     </div>
   </section>
 
