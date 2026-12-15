@@ -77,6 +77,10 @@ td:first-child { white-space: nowrap; font-weight: 600; }
 .mcpa p { margin: 0 0 8px; color: var(--ink-2); }
 .mcpa ul { margin: 0 0 12px; padding-left: 20px; color: var(--ink-2); }
 .mcpa a.more { font-weight: 600; }
+.chapters + .chapters, .chapters + .chapter-links { margin-top: 20px; }
+.chapters td:first-child { font-weight: 500; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--ink); font-size: 12px; font-weight: 600; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; }
 footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-3); }
 footer p { margin: 0 0 4px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; flex-wrap: wrap; }
@@ -141,9 +145,27 @@ footer .links svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
 
   <section>
     <div class="wrap">
+      <h2>Events from the AAIF Seoul and Busan chapters</h2>
+      <p class="lead">Events held by the Seoul and Busan chapters of the Agentic AI Foundation.<br>
+      Each event links to its registration page or to the chapter site.</p>
+      <!-- chapters:start -->
+      <table class="chapters">
+        <thead><tr><th>Date</th><th>Chapter</th><th>Event</th></tr></thead>
+        <tbody>
+          <tr><td>2026-09-09</td><td>Seoul</td><td><a href="https://aaif-community.github.io/seoul/events/2026-09-09-agentic-ai-night-seoul/">Agentic AI Night Seoul</a></td></tr>
+        </tbody>
+      </table>
+      <p class="chapter-links"><a href="https://aaif-community.github.io/seoul/">Seoul chapter site</a> <a href="https://luma.com/aaif-seoul">Seoul chapter on Luma</a> <a href="https://aaif-community.github.io/busan/">Busan chapter site</a></p>
+      <!-- chapters:end -->
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2>Coming next</h2>
       <p class="lead">The site has only this first page for now. We will add the following as we hold events.</p>
       <ul class="coming">
+        <li><strong>Study groups on AAIF projects</strong><span>Study groups by topic on AAIF projects, in Korean. Each group has a lead and a set period, and keeps its work in a GitHub repository.</span></li>
         <li><strong>Event recaps</strong><span>After each event, a recap page in Korean with the date, number of attendees, slides, and photos. This page will list each recap with a short English summary.</span></li>
         <li><strong>Guide for new members</strong><span>How to join our events and how to start contributing to AAIF projects, in Korean.</span></li>
       </ul>
