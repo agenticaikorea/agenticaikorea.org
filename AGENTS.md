@@ -53,3 +53,18 @@ Agentic AI Korea 커뮤니티 웹사이트 저장소다. 이 저장소는 공개
   배너 그림은 `public/assets/lf-cert-ko.png`에 사본을 둔다. 광고 차단 목록(EasyList의 `://promo.` 규칙)이 다른 사이트의 `promo.`
   주소 그림을 막아서 원래 주소를 걸면 차단 프로그램을 사용하는 방문자에게 배너가 보이지 않는다(2026-12-15 확인). 원래 그림
   (`https://promo.kuberneteslab.dev/images/readme/banner-ko-light.png`)이 바뀌면 사본도 바꾼다. 링크는 그 사이트로 그대로 건다.
+
+## 용어
+
+"에이전틱 AI"와 "AI 에이전트"는 뜻이 달라서 용도에 따라 나눠 사용한다(2026-12-16). 에이전틱 AI 재단도 분야는 "agentic AI", 프로젝트가 다루는
+대상은 "AI agents"로 나눠 사용한다.
+
+| 용도 | 한국어 | 영어 | 예 |
+|---|---|---|---|
+| 고유명사 | 그대로 둔다 | 그대로 둔다 | Agentic AI Korea, 에이전틱 AI 재단(Agentic AI Foundation), Agentic AI Night Seoul |
+| 분야, 흐름, 소식 | 에이전틱 AI | agentic AI | "AAIF와 에이전틱 AI 소식", "에이전틱 AI 분야의 오픈소스 프로젝트" |
+| 실제로 동작하는 소프트웨어 | AI 에이전트 | AI agent | "AI 에이전트끼리 통신하고 협업하도록 하는 오픈 프로토콜" |
+| 커뮤니티가 다루는 범위 | AI 에이전트 오픈소스 | open source for AI agents | 첫 화면 소개 문장, Discord 카드 |
+
+- 커뮤니티 이름은 분야(Agentic AI)로 지었다. 무엇을 하는 곳인지는 읽기 쉬운 "AI 에이전트 오픈소스"로 풀어서 설명한다.
+- 같은 문장의 한국어와 영어는 같은 쪽 용어로 맞춘다.
