@@ -1,4 +1,4 @@
-# AAIF 서울, 부산 모임(chapter)의 공개 캘린더와 블로그를 하루에 1번 읽어 첫 화면의 목록을 갱신한다.
+# AAIF 서울, 부산 모임(chapter)의 공개 캘린더와 블로그를 하루에 1번 읽어 행사 탭과 첫 화면의 목록을 갱신한다.
 # 바뀐 것이 있을 때만 main에 커밋하고, 커밋되면 Workers Builds가 배포한다.
 name: update-chapters
 on:
@@ -23,5 +23,6 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "모임 행사 목록을 갱신한다" public/index.html public/en/index.html
+          git add -A site/pages public
+          git commit -m "모임 행사 목록을 갱신한다"
           git push
