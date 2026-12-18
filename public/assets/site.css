@@ -190,6 +190,7 @@ header.site .bar { display: flex; align-items: center; gap: 24px; min-height: 64
 .pcard ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
 .aaif { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; vertical-align: 2px; }
 .others { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.talk { margin-top: 12px; font-size: 15px; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
 .people td:first-child { font-weight: 600; }
