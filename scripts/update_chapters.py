@@ -2,6 +2,8 @@
 """AAIF 모임(chapter)의 공개 캘린더와 블로그를 읽어 첫 화면의 모임 행사 목록을 갱신한다.
 
 읽는 곳: 모임 사이트의 events.ics와 blog/rss.xml, 모임의 Luma 캘린더.
+Luma 캘린더에는 재단이 해외 콘퍼런스(AGNTCon + MCPCon 등)를 함께 올린다. 장소 칸이 Luma가 아닌 다른 사이트의 행사 페이지
+주소인 행사는 그런 재단 행사로 보고 목록에서 뺀다. 재단 행사는 행사 탭에서 재단 행사 페이지로 안내한다.
 쓰는 곳: site/pages/{ko,en}/events.html의 chapters:start, chapters:end 사이(전체 목록),
        site/pages/{ko,en}/home.html의 chapters-home:start, chapters-home:end 사이(첫 화면의 최근 행사).
 원본을 바꾼 뒤 scripts/build.py로 public/의 페이지를 다시 만든다.
@@ -25,6 +27,7 @@ SITE = "https://aaif-community.github.io/{slug}/"
 LUMA = "https://api.lu.ma/ics/get?entity=calendar&id={id}"
 SINCE = date(2025, 12, 9)  # 에이전틱 AI 재단 출범일. 그 전의 행사는 넣지 않는다.
 HOSTS = {"luma.com", "aaif-community.github.io"}
+LUMA_HOSTS = {"luma.com", "lu.ma"}
 KST = timezone(timedelta(hours=9))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
@@ -79,11 +82,14 @@ def parse_ics(text, source):
         else:
             day = datetime.strptime(start[:8], "%Y%m%d").date()
         luma = re.search(r"https://luma\.com/[A-Za-z0-9_-]+", unescape(field.get("DESCRIPTION", "")))
+        place = unescape(field.get("LOCATION", "")).strip()
+        host = urlsplit(place).hostname if re.match(r"https?://", place) else None
         events.append({
             "day": day,
             "title": re.sub(r" · AAIF [^·]+$", "", unescape(field["SUMMARY"])).strip(),
             "page": safe(field.get("URL", "")),
             "luma": luma[0] if luma else None,
+            "external": bool(host) and host.removeprefix("www.") not in LUMA_HOSTS,
         })
     return events
 
@@ -95,7 +101,7 @@ def chapter_events(ch):
     if ch["luma"]:
         url = LUMA.format(id=ch["luma"])
         known = {e["luma"] for e in events if e["luma"]}
-        events += [e for e in parse_ics(fetch(url), url) if e["luma"] not in known]
+        events += [e for e in parse_ics(fetch(url), url) if e["luma"] not in known and not e["external"]]
     return [{**e, "ch": ch, "url": e["page"] or e["luma"]} for e in events if e["day"] >= SINCE and (e["page"] or e["luma"])]
 
 

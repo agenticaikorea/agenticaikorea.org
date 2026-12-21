@@ -37,6 +37,8 @@ Agentic AI Korea 커뮤니티 웹사이트 저장소다. 이 저장소는 공개
   스크립트는 원본을 바꾼 뒤 `build.py`로 페이지를 다시 만든다. `.github/workflows/update-chapters.yml`이 하루에 1번 모임 사이트의 `events.ics`, `blog/rss.xml`과 Luma 캘린더를
   읽고 바뀐 것이 있을 때만 `main`에 커밋한다. 하나라도 읽지 못하면 목록을 그대로 둔다. 모임을 더하려면 스크립트의 `CHAPTERS`를 수정한다.
   행사의 본문은 복사하지 않고 제목, 날짜, 모임, 링크만 보여 준다.
+  목록에는 국내 모임 행사만 넣는다. 재단은 모임의 Luma 캘린더에 해외 콘퍼런스(AGNTCon + MCPCon 등)를 함께 올리는데, 장소 칸이 Luma가 아닌
+  다른 사이트의 행사 페이지 주소인 행사는 스크립트가 뺀다. 재단 행사는 행사 탭에서 재단 행사 페이지(`https://aaif.io/events/`)로 안내한다(2026-12-22).
   한국어 문구에서 AAIF chapter는 "모임"으로 적고 영어는 "Chapter" 그대로 둔다(2026-12-13).
 - 소식 글은 `news/<YYYY-MM>-<이름>.md`에 둔다(이름은 소문자, 숫자, 하이픈). 머리말에 `title`, `date`(YYYY-MM-DD), `author`,
   `title_en`, `summary_en`을 적고 필요하면 `summary`, `author_en`을 더한다. `summary`가 없으면 첫 문단의 앞 2문장이 목록과 첫 화면에 나온다.
